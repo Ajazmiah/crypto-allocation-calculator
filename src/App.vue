@@ -1,4 +1,27 @@
-<script setup></script>
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const btcRate = ref(0)
+const ethRate = ref(0)
+
+const fetchRates = async () => {
+  try {
+    const res = await fetch('https://api.coinbase.com/v2/exchange-rates?currency=USD')
+    const data = await res.json()
+
+    console.log(data.data.rates)
+
+    btcRate.value = parseFloat(data.data.rates.BTC)
+    ethRate.value = parseFloat(data.data.rates.ETH)
+  } catch (err) {
+    console.error('Error fetching rates:', err)
+  }
+}
+
+onMounted(() => {
+  fetchRates()
+})
+</script>
 
 <template>
   <h1>You did it!</h1>
