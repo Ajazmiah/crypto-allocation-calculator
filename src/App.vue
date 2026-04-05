@@ -6,8 +6,11 @@ const btcRate = ref(0);
 const ethRate = ref(0);
 const amount = ref(0);
 
-const btcValue = computed(() => amount.value / btcRate.value);
-const ethValue = computed(() => amount.value / ethRate.value);
+const btcPercentage = 0.7;
+const ethPercentage = 0.3;
+
+const btcValue = computed(() => amount.value * btcPercentage * btcRate.value);
+const ethValue = computed(() => amount.value * ethPercentage * ethRate.value);
 
 const fetchRates = async () => {
   try {
@@ -43,7 +46,8 @@ onMounted(() => {
   </div>
 
   <div>
-    <AllocationDisplay  />
+    <AllocationDisplay :label="'BTC'" :value="btcValue" />
+    <AllocationDisplay :label="'ETH'" :value="ethValue" />
   </div>
 </template>
 
