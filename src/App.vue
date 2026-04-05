@@ -1,9 +1,13 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
+import AllocationDisplay from "./components/AllocationDisplay.vue";
 
 const btcRate = ref(0);
 const ethRate = ref(0);
-const amount = ref(0)
+const amount = ref(0);
+
+const btcValue = computed(() => amount.value / btcRate.value);
+const ethValue = computed(() => amount.value / ethRate.value);
 
 const fetchRates = async () => {
   try {
@@ -30,14 +34,17 @@ onMounted(() => {
 </script>
 
 <template>
- <div>
-  <input
-    type='number'
-    v-model.number="amount"
-    placeholder='Enter USD amount'
-   />
+  <div>
+    <input
+      type="number"
+      v-model.number="amount"
+      placeholder="Enter USD amount"
+    />
+  </div>
 
- </div>
+  <div>
+    <AllocationDisplay  />
+  </div>
 </template>
 
 <style scoped></style>
