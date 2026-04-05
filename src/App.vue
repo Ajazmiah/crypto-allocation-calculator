@@ -9,8 +9,8 @@ const amount = ref(0);
 const btcPercentage = 0.7;
 const ethPercentage = 0.3;
 
-const btcValue = computed(() => amount.value * btcPercentage * btcRate.value);
-const ethValue = computed(() => amount.value * ethPercentage * ethRate.value);
+const btcValue = computed(() => (amount.value * btcPercentage) * btcRate.value);
+const ethValue = computed(() => (amount.value * ethPercentage)* ethRate.value);
 
 const fetchRates = async () => {
   try {
