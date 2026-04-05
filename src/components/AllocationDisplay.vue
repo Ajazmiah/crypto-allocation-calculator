@@ -14,6 +14,11 @@ defineProps({
 
 <style scoped>
 .allocation-display {
- 
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  min-width: 120px;
+  box-shadow: 0 4px 10px gray;
 }
 </style>
