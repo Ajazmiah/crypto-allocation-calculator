@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import AllocationDisplay from "./components/AllocationDisplay.vue";
+import { useFetch } from "./composables/useFetch.js";
 
 const btcRate = ref(0);
 const ethRate = ref(0);
@@ -9,36 +10,26 @@ const amount = ref(0);
 const btcPercentage = 0.7;
 const ethPercentage = 0.3;
 
-const btcValue = computed(() => (amount.value * btcPercentage) * btcRate.value);
-const ethValue = computed(() => (amount.value * ethPercentage)* ethRate.value);
+const btcValue = computed(() => amount.value * btcPercentage * btcRate.value);
+const ethValue = computed(() => amount.value * ethPercentage * ethRate.value);
 
-const fetchRates = async () => {
-  try {
-    const res = await fetch(
-      "https://api.coinbase.com/v2/exchange-rates?currency=USD"
-    );
-    if (!res.ok) {
-      throw new Error(`Something went wrong ${res.status}`);
-    }
-    const data = await res.json();
+const { data, error, loading, fetchData } = useFetch(
+  "https://api.coinbase.com/v2/exchange-rates?currency=USD"
+);
 
-    console.log(data.data.rates);
+onMounted(async () => {
+  await fetchData(); // fetch the rates
 
-    btcRate.value = parseFloat(data.data.rates.BTC);
-    ethRate.value = parseFloat(data.data.rates.ETH);
-  } catch (err) {
-    console.error(err.message);
+  if (data.value) {
+    btcRate.value = parseFloat(data.value.data.rates.BTC);
+    ethRate.value = parseFloat(data.value.data.rates.ETH);
   }
-};
-
-onMounted(() => {
-  fetchRates();
 });
 </script>
 
 <template>
   <div class="container">
-  <h1 class="title">Crypto Allocation Calculator</h1>
+    <h1 class="title">Crypto Allocation Calculator</h1>
     <div id="input-container">
       <input
         id="amount"
@@ -68,7 +59,7 @@ onMounted(() => {
 }
 .title {
   font-size: 1.5rem;
-  color: #007BFF;
+  color: #007bff;
   margin-bottom: 2rem;
   text-align: center;
 }

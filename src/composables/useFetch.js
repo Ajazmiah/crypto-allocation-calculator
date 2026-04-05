@@ -12,8 +12,8 @@ export function useFetch(url) {
     try {
       const res = await fetch(url);
       if (!res.ok) throw new Error(`Error: ${res.status}`);
-      const json = await res.json();
-      data.value = json;
+      const resData = await res.json();
+      data.value = resData;
     } catch (err) {
       error.value = err.message;
     } finally {
