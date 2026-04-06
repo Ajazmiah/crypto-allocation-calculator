@@ -22,14 +22,8 @@ onMounted(fetchRates);
       />
     </form>
     <div class="display">
-      <AllocationDisplay
-        label="BTC"
-        :value="loading ? 'Loading...' : btcValue"
-      />
-      <AllocationDisplay
-        label="ETH"
-        :value="loading ? 'Loading...' : ethValue"
-      />
+      <AllocationDisplay label="BTC" :value="btcValue" :loading="loading"/>
+      <AllocationDisplay label="ETH" :value="ethValue" :loading="loading"/>
     </div>
   </div>
 </template>

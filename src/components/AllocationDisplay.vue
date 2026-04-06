@@ -1,7 +1,7 @@
 <template>
     <div class="allocation-display">
      <h3>{{ label }}</h3>
-     <p>{{ value }}</p>
+     <p>{{ loading ? 'Loading...' : value }}</p>
   </div>
 </template>
 
@@ -9,6 +9,7 @@
 defineProps({
   label: String,
   value: Number,
+  loading: Boolean
 });
 </script>
 
