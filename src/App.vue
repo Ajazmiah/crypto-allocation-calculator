@@ -1,38 +1,19 @@
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { onMounted } from "vue";
 import AllocationDisplay from "./components/AllocationDisplay.vue";
-import { useFetch } from "./composables/useFetch.js";
+import { useCrypto } from "./composables/useCrypto";
 
-const btcRate = ref(0);
-const ethRate = ref(0);
-const amount = ref(null);
+const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
 
-const BTC_PERCENTAGE = 0.7;
-const ETH_PERCENTAGE = 0.3;
-
-const btcValue = computed(() => amount.value * BTC_PERCENTAGE * btcRate.value);
-const ethValue = computed(() => amount.value * ETH_PERCENTAGE * ethRate.value);
-
-const { data, error, loading, fetchData } = useFetch(
-  "https://api.coinbase.com/v2/exchange-rates?currency=USD"
-);
-
-onMounted(async () => {
-  await fetchData();
-
-  if (data.value) {
-    btcRate.value = parseFloat(data.value.data.rates.BTC);
-    ethRate.value = parseFloat(data.value.data.rates.ETH);
-  }
-});
+onMounted(fetchRates);
 </script>
 
 <template>
   <div class="container">
     <h1 class="title">Crypto Allocation Calculator</h1>
+
     <form class="input-container" @submit.prevent>
       <label for="amount" class="sr-only">USD Amount</label>
-
       <input
         id="amount"
         type="number"
@@ -42,8 +23,8 @@ onMounted(async () => {
     </form>
 
     <div class="display">
-      <AllocationDisplay :label="'BTC'" :value="btcValue" />
-      <AllocationDisplay :label="'ETH'" :value="ethValue" />
+      <AllocationDisplay label="BTC" :value="btcValue" />
+      <AllocationDisplay label="ETH" :value="ethValue" />
     </div>
   </div>
 </template>
