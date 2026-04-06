@@ -5,7 +5,7 @@ import { useFetch } from "./composables/useFetch.js";
 
 const btcRate = ref(0);
 const ethRate = ref(0);
-const amount = ref(0);
+const amount = ref(null);
 
 const BTC_PERCENTAGE = 0.7;
 const ETH_PERCENTAGE = 0.3;
@@ -30,14 +30,16 @@ onMounted(async () => {
 <template>
   <div class="container">
     <h1 class="title">Crypto Allocation Calculator</h1>
-    <div id="input-container">
+    <form class="input-container" @submit.prevent>
+      <label for="amount" class="sr-only">USD Amount</label>
+
       <input
         id="amount"
         type="number"
         v-model.number="amount"
         placeholder="Enter USD amount"
       />
-    </div>
+    </form>
 
     <div class="display">
       <AllocationDisplay :label="'BTC'" :value="btcValue" />
@@ -52,8 +54,8 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh; 
-  gap: 1.5rem; 
+  min-height: 100vh;
+  gap: 1.5rem;
   background-color: #f9fafb;
   padding: 1rem;
 }
@@ -85,5 +87,14 @@ onMounted(async () => {
   margin-top: 2rem;
   flex-wrap: wrap;
   justify-content: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
 }
 </style>
