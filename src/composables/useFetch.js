@@ -1,4 +1,4 @@
-import { ref } from 'vue';
+import { ref } from "vue";
 
 export function useFetch(url) {
   const data = ref(null);
@@ -15,7 +15,11 @@ export function useFetch(url) {
       const resData = await res.json();
       data.value = resData;
     } catch (err) {
-      error.value = err.message;
+      if (err instanceof TypeError) {
+        error.value = "Something went wrong! Please try again later.";
+      } else {
+        error.value = err.message;
+      }
     } finally {
       loading.value = false;
     }
