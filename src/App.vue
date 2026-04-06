@@ -7,18 +7,18 @@ const btcRate = ref(0);
 const ethRate = ref(0);
 const amount = ref(0);
 
-const btcPercentage = 0.7;
-const ethPercentage = 0.3;
+const BTC_PERCENTAGE = 0.7;
+const ETH_PERCENTAGE = 0.3;
 
-const btcValue = computed(() => amount.value * btcPercentage * btcRate.value);
-const ethValue = computed(() => amount.value * ethPercentage * ethRate.value);
+const btcValue = computed(() => amount.value * BTC_PERCENTAGE * btcRate.value);
+const ethValue = computed(() => amount.value * ETH_PERCENTAGE * ethRate.value);
 
 const { data, error, loading, fetchData } = useFetch(
   "https://api.coinbase.com/v2/exchange-rates?currency=USD"
 );
 
 onMounted(async () => {
-  await fetchData(); // fetch the rates
+  await fetchData();
 
   if (data.value) {
     btcRate.value = parseFloat(data.value.data.rates.BTC);
@@ -52,9 +52,9 @@ onMounted(async () => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh; /* full viewport height */
-  gap: 1.5rem; /* spacing between input and display */
-  background-color: #f9fafb; /* light background */
+  min-height: 100vh; 
+  gap: 1.5rem; 
+  background-color: #f9fafb;
   padding: 1rem;
 }
 .title {
