@@ -15,12 +15,11 @@ onMounted(fetchRates);
     <h1 class="title">Crypto Allocation Calculator</h1>
 
     <form class="input-container" @submit.prevent>
-      <label for="amount" class="sr-only">USD Amount</label>
+     <label for="amount" id="amountlabel">USD Amount</label>
       <input
         id="amount"
         type="number"
         v-model.number="amount"
-        placeholder="Enter USD amount"
       />
     </form>
 
@@ -54,6 +53,12 @@ onMounted(fetchRates);
   justify-content: center;
   display: flex;
 }
+#amountlabel{
+  display: block; /* ensures label shows above input */
+  margin-bottom: 0.5rem;
+  color: #333;
+  font-weight: 500;
+}
 #amount {
   width: 100%;
   max-width: 300px;
@@ -71,13 +76,5 @@ onMounted(fetchRates);
   margin-top: 2rem;
   flex-wrap: wrap;
   justify-content: center;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
 }
 </style>
