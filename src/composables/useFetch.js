@@ -16,7 +16,7 @@ export function useFetch(url) {
       data.value = resData;
     } catch (err) {
       if (err instanceof TypeError) {
-        error.value = "Something went wrong! Please try again later.";
+        error.value = "unable to fetch the rates! Please try again later.";
       } else {
         error.value = err.message;
       }

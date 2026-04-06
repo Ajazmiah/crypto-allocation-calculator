@@ -1,7 +1,9 @@
 <script setup>
 import { onMounted } from "vue";
 import AllocationDisplay from "./components/AllocationDisplay.vue";
+import ErrorMessage from './components/ErrorMessage.vue'
 import { useCrypto } from "./composables/useCrypto";
+
 
 const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
 
@@ -21,9 +23,11 @@ onMounted(fetchRates);
         placeholder="Enter USD amount"
       />
     </form>
+
+    <ErrorMessage :error="error" />
     <div class="display">
-      <AllocationDisplay label="BTC" :value="btcValue" :loading="loading"/>
-      <AllocationDisplay label="ETH" :value="ethValue" :loading="loading"/>
+      <AllocationDisplay label="BTC" :value="btcValue" :loading="loading" />
+      <AllocationDisplay label="ETH" :value="ethValue" :loading="loading" />
     </div>
   </div>
 </template>
@@ -68,7 +72,6 @@ onMounted(fetchRates);
   flex-wrap: wrap;
   justify-content: center;
 }
-
 .sr-only {
   position: absolute;
   width: 1px;
