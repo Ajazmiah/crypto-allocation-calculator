@@ -21,10 +21,15 @@ onMounted(fetchRates);
         placeholder="Enter USD amount"
       />
     </form>
-
     <div class="display">
-      <AllocationDisplay label="BTC" :value="btcValue" />
-      <AllocationDisplay label="ETH" :value="ethValue" />
+      <AllocationDisplay
+        label="BTC"
+        :value="loading ? 'Loading...' : btcValue"
+      />
+      <AllocationDisplay
+        label="ETH"
+        :value="loading ? 'Loading...' : ethValue"
+      />
     </div>
   </div>
 </template>
