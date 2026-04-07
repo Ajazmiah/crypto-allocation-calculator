@@ -6,7 +6,7 @@ import ErrorMessage from "./components/ErrorMessage.vue";
 import { useCrypto } from "./composables/useCrypto";
 
 // const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
-const {loading, error ,amount, values,fetchRates } = useCrypto();
+const {loading, error ,userUsdInput, values,fetchRates } = useCrypto();
 
 console.log("VALUES", values)
 
@@ -20,7 +20,7 @@ onMounted(fetchRates);
   <div class="container">
     <h1 class="title">Asset Allocation Calculator</h1>
 
-    <AmountInput v-model="amount" />
+    <AmountInput v-model="userUsdInput" />
 
     <ErrorMessage :error="error" />
     <div class="display">
