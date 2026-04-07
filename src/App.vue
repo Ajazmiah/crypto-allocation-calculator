@@ -1,11 +1,17 @@
 <script setup>
-import { onMounted } from "vue";
+import { onMounted, computed } from "vue";
 import AllocationDisplay from "./components/AllocationDisplay.vue";
 import AmountInput from "./components/AmountInput.vue";
 import ErrorMessage from "./components/ErrorMessage.vue";
 import { useCrypto } from "./composables/useCrypto";
 
-const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
+// const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
+const {loading, error ,amount, values,fetchRates } = useCrypto();
+
+console.log("VALUES", values)
+
+const btcValue = computed(() => values.value.BTC);
+const ethValue = computed(() => values.value.ETH);
 
 onMounted(fetchRates);
 </script>

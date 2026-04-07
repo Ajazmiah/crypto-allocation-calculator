@@ -2,35 +2,39 @@
 import { ref, computed } from "vue";
 import { useFetch } from "./useFetch";
 
-export function useCrypto() {
-  const btcRate = ref(0);
-  const ethRate = ref(0);
+export function useCrypto(crypto = ["BTC", "ETH"]) {
+  const rates = ref({});
   const amount = ref(0);
 
-  const BTC_PERCENTAGE = 0.7;
-  const ETH_PERCENTAGE = 0.3;
-
-  const btcValue = computed(() =>
-    !amount.value || btcRate.value === 0
-      ? 0
-      : +(amount.value * BTC_PERCENTAGE * btcRate.value).toFixed(6)
-  );
-  
-  const ethValue = computed(() =>
-    !amount.value || ethRate.value === 0
-      ? 0
-      : +(amount.value * ETH_PERCENTAGE * ethRate.value).toFixed(6)
-  );
+  const CRYPTO_ALLOCATION = {
+    BTC: 0.7,
+    ETH: 0.3,
+  };
 
   const { loading, error, data, fetchData } = useFetch(
     "https://api.coinbase.com/v2/exchange-rates?currency=USD"
   );
 
+  const values = computed(() => {
+    const result = {};
+
+    for (const key of crypto) {
+      const rate = Number(rates.value[key]);
+
+      result[key] = !amount.value
+        ? 0
+        : +(amount.value * CRYPTO_ALLOCATION[key] * rate).toFixed(6);
+    }
+
+    console.log("result", result);
+
+    return result;
+  });
+
   const fetchRates = async () => {
     await fetchData();
     if (data.value) {
-      btcRate.value = parseFloat(data.value.data.rates.BTC);
-      ethRate.value = parseFloat(data.value.data.rates.ETH);
+      rates.value = data.value.data.rates;
     }
   };
 
@@ -38,8 +42,7 @@ export function useCrypto() {
     loading,
     error,
     amount,
-    btcValue,
-    ethValue,
+    values,
     fetchRates,
   };
 }

@@ -8,14 +8,19 @@ const props = defineProps({
 const emit = defineEmits(["update:modelValue"]);
 
 const updateValue = (event) => {
-  emit("update:modelValue", event.target.valueAsNumber);
+  emit("update:modelValue", event.target.valueAsNumber || 0);
 };
 </script>
 
 <template>
   <form class="input-container" @submit.prevent>
     <label for="amount" class="amount-label">USD Amount</label>
-    <input id="amountInput" type="number" :value="modelValue" @input="updateValue" />
+    <input
+      id="amountInput"
+      type="number"
+      :value="modelValue"
+      @input="updateValue"
+    />
   </form>
 </template>
 
