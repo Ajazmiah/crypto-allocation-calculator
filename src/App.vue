@@ -1,9 +1,9 @@
 <script setup>
 import { onMounted } from "vue";
 import AllocationDisplay from "./components/AllocationDisplay.vue";
-import ErrorMessage from './components/ErrorMessage.vue'
+import AmountInput from "./components/AmountInput.vue";
+import ErrorMessage from "./components/ErrorMessage.vue";
 import { useCrypto } from "./composables/useCrypto";
-
 
 const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
 
@@ -14,14 +14,7 @@ onMounted(fetchRates);
   <div class="container">
     <h1 class="title">Crypto Allocation Calculator</h1>
 
-    <form class="input-container" @submit.prevent>
-     <label for="amount" id="amountlabel">USD Amount</label>
-      <input
-        id="amount"
-        type="number"
-        v-model.number="amount"
-      />
-    </form>
+    <AmountInput v-model="amount" />
 
     <ErrorMessage :error="error" />
     <div class="display">
@@ -40,7 +33,7 @@ onMounted(fetchRates);
   min-height: 100vh;
   gap: 1.5rem;
   background-color: #f9fafb;
-  padding: 1rem;
+  padding: 2rem;
 }
 .title {
   font-size: 1.5rem;
@@ -48,28 +41,6 @@ onMounted(fetchRates);
   margin-bottom: 2rem;
   text-align: center;
 }
-#input-container {
-  width: 100%;
-  justify-content: center;
-  display: flex;
-}
-#amountlabel{
-  display: block; /* ensures label shows above input */
-  margin-bottom: 0.5rem;
-  color: #333;
-  font-weight: 500;
-}
-#amount {
-  width: 100%;
-  max-width: 300px;
-  padding: 0.6rem 1rem;
-  font-size: 1rem;
-  border: 2px solid gray;
-  border-radius: 0.5rem;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
 .display {
   display: flex;
   gap: 1.5rem;
