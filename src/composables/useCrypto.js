@@ -3,22 +3,20 @@ import { ref, computed } from "vue";
 import { useFetch } from "./useFetch";
 
 export function useCrypto() {
-  const btcRate = ref(null);
-  const ethRate = ref(null);
+  const btcRate = ref(0);
+  const ethRate = ref(0);
   const amount = ref(0);
 
   const BTC_PERCENTAGE = 0.7;
   const ETH_PERCENTAGE = 0.3;
 
-  const btcValue = computed(() => {
-    if (!btcRate.value) return null;
-    return  +(amount.value * BTC_PERCENTAGE * btcRate.value).toFixed(6);
-  });
-
-  const ethValue = computed(() => {
-    if (!ethRate.value) return null;
-    return +(amount.value * ETH_PERCENTAGE * ethRate.value).toFixed(6)
-  });
+  const btcValue = computed(() =>
+    btcRate.value === 0 ? 0 : +(amount.value * BTC_PERCENTAGE * btcRate.value).toFixed(6)
+  );
+  
+  const ethValue = computed(() => 
+    ethRate.value === 0 ? 0 : +(amount.value * ETH_PERCENTAGE * ethRate.value).toFixed(6)
+  );
 
   const { loading, error, data, fetchData } = useFetch(
     "https://api.coinbase.com/v2/exchange-rates?currency=USD"
