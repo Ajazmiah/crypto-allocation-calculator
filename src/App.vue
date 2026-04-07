@@ -5,10 +5,8 @@ import AmountInput from "./components/AmountInput.vue";
 import ErrorMessage from "./components/ErrorMessage.vue";
 import { useCrypto } from "./composables/useCrypto";
 
-// const { loading, error, amount, btcValue, ethValue, fetchRates } = useCrypto();
-const {loading, error ,userUsdInput, values,fetchRates } = useCrypto();
 
-console.log("VALUES", values)
+const {loading, error ,userUsdInput, values,fetchRates } = useCrypto();
 
 const btcValue = computed(() => values.value.BTC);
 const ethValue = computed(() => values.value.ETH);
