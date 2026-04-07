@@ -19,9 +19,8 @@ A  Vue 3 + Vite application that calculates your crypto allocations (BTC, ETH, e
 
 ### Using nvm
 
-If you have `nvm` installed, run:
-
 ```bash
+# If you have `nvm` installed, run:
 nvm use
 
 # Install dependencies
