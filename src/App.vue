@@ -12,14 +12,14 @@ onMounted(fetchRates);
 
 <template>
   <div class="container">
-    <h1 class="title">Crypto Allocation Calculator</h1>
+    <h1 class="title">Asset Allocation Calculator</h1>
 
     <AmountInput v-model="amount" />
 
     <ErrorMessage :error="error" />
     <div class="display">
-      <AllocationDisplay label="BTC" :value="btcValue" :loading="loading" />
-      <AllocationDisplay label="ETH" :value="ethValue" :loading="loading" />
+      <AllocationDisplay label="70% BTC allocation" :value="btcValue" :loading="loading" />
+      <AllocationDisplay label="30% ETH allocation" :value="ethValue" :loading="loading" />
     </div>
   </div>
 </template>
