@@ -11,11 +11,15 @@ export function useCrypto() {
   const ETH_PERCENTAGE = 0.3;
 
   const btcValue = computed(() =>
-    btcRate.value === 0 ? 0 : +(amount.value * BTC_PERCENTAGE * btcRate.value).toFixed(6)
+    !amount.value || btcRate.value === 0
+      ? 0
+      : +(amount.value * BTC_PERCENTAGE * btcRate.value).toFixed(6)
   );
   
-  const ethValue = computed(() => 
-    ethRate.value === 0 ? 0 : +(amount.value * ETH_PERCENTAGE * ethRate.value).toFixed(6)
+  const ethValue = computed(() =>
+    !amount.value || ethRate.value === 0
+      ? 0
+      : +(amount.value * ETH_PERCENTAGE * ethRate.value).toFixed(6)
   );
 
   const { loading, error, data, fetchData } = useFetch(
