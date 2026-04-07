@@ -15,6 +15,7 @@ A  Vue 3 + Vite application that calculates your crypto allocations (BTC, ETH, e
 ### Prerequisites
 
 - The client uses Vite, which requires Node >= 20.19.6. (see `.nvmrc` file)
+- Note: If you don’t have `nvm` installed. make sure your Node version is >= 20.19.6.
 
 ### Using nvm
 
